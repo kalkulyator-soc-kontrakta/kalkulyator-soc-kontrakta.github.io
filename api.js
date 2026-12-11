@@ -17,6 +17,8 @@ window.Связь = (function () {
 
   /** Обезличенное событие: регион, ниша, сумма, шаг. Без имён и контактов. */
   function событие(тип, данные) {
+    const цель = { 'регион': 'calc', 'предпросмотр': 'preview', 'оплата_начата': 'pay_start', 'оплачено': 'paid' }[тип];
+    if (цель && window.metrikaGoal) window.metrikaGoal(цель);          // счётчик Метрики вставляет publish.py
     if (!Н.endpoint) return Promise.resolve({ отправлено: false, причина: 'обработчик не подключён' });
     const тело = Object.assign({ тип, время: new Date().toISOString() }, данные || {});
     return отправить('/событие', тело).catch(() => ({ отправлено: false }));
