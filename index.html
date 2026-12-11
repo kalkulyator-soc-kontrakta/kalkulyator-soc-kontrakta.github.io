@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://kalkulyator-soc-kontrakta.github.io/">
 <meta property="og:locale" content="ru_RU">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<link rel="stylesheet" href="style.css?v=202609202112">
-<link rel="stylesheet" href="print.css?v=202609202112" media="print">
+<link rel="stylesheet" href="style.css?v=202612111300">
+<link rel="stylesheet" href="print.css?v=202612111300" media="print">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
 <link rel="stylesheet" href="telegram-contact.css">
 <script src="telegram-contact.js" defer></script>
@@ -173,7 +173,7 @@
     </ul>
     <div class="price"><b id="цена-услуги">1 490 ₽</b><span>разово, без подписок</span></div>
     <button type="button" class="primary" id="кнопка-заявка">Получить документы</button>
-    <p class="fine">После оплаты присылаем код доступа - вводите его один раз и печатаете документы сколько нужно. Данные для связи вы оставляете отдельно и добровольно, сам калькулятор персональных данных не собирает.</p>
+    <p class="fine">Документы открываются на этой странице сразу после оплаты картой или по СБП. Расчёт остаётся в вашем браузере; почта нужна только для чека и уходит в Робокассу. <a href="oferta.html">Условия</a></p>
   </section>
 
   <section class="card note-card">
@@ -237,31 +237,20 @@
     <div class="preview" id="превью-текст"></div>
     <div class="paywall">
       <div class="price"><b id="превью-цена">1 490 ₽</b><span>оба документа: бизнес-план и текст защиты</span></div>
-      <button type="button" class="primary" id="оплата-заказать">Оплатить и получить код</button>
-      <p class="hint tiny">Напишем в ответ, как оплатить, и пришлём код доступа.</p>
-      <label for="оплата-код">Уже есть код доступа</label>
+      <label for="оплата-почта">Почта для чека</label>
+      <input type="email" id="оплата-почта" autocomplete="email" placeholder="ваша электронная почта">
+      <label class="check"><input type="checkbox" id="оплата-согласие"> согласен с <a href="oferta.html" target="_blank" rel="noopener">условиями</a></label>
+      <button type="button" class="primary" id="оплата-заказать">Оплатить картой или по СБП</button>
+      <p class="hint tiny">Документы откроются здесь сами сразу после оплаты.</p>
+      <p class="hint tiny" id="оплата-ожидание" hidden>Ваш код покупки: <b id="оплата-номер" style="word-break:break-all"></b>. Если уже оплатили, а документы не открылись или нужно другое устройство, - введите этот код ниже.</p>
+      <label for="оплата-код">Уже есть код</label>
       <div class="code-row">
-        <input type="text" id="оплата-код" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
+        <input type="text" id="оплата-код" placeholder="код покупки" autocomplete="off">
         <button type="button" id="оплата-проверить">Открыть</button>
       </div>
       <p class="err" id="оплата-ошибка"></p>
     </div>
     <div class="modal-actions"><button value="cancel">Закрыть</button></div>
-  </form>
-</dialog>
-
-<dialog id="окно-заявка">
-  <form method="dialog" class="modal">
-    <h3>Заявка на подготовку пакета</h3>
-    <p class="hint">Мы увидим ваш регион, направление и сумму по смете. Контакт оставьте тот, по которому удобно ответить.</p>
-    <label for="заявка-контакт">Как с вами связаться</label>
-    <input type="text" id="заявка-контакт" placeholder="Telegram, телефон или почта">
-    <label for="заявка-коммент">Что важно учесть (необязательно)</label>
-    <textarea id="заявка-коммент" rows="3" placeholder="Например: подаём в Ярославле, комиссия уже вернула план один раз"></textarea>
-    <div class="modal-actions">
-      <button value="cancel">Отмена</button>
-      <button value="send" class="primary" id="отправить-заявку">Отправить заявку</button>
-    </div>
   </form>
 </dialog>
 
@@ -289,13 +278,13 @@
 {"@type":"HowToStep","name":"Зарегистрироваться и получить выплату","text":"Оформить самозанятость или ИП, получить деньги и отчитаться по расходам документами. Решение принимают за 10 рабочих дней, срок может продлеваться до 20 рабочих дней."}]}
 </script>
 
-<script src="codes.js?v=202609202112"></script>
-<script src="access.js?v=202609202112"></script>
-<script src="regions.js?v=202609202112"></script>
-<script src="presets.js?v=202609202112"></script>
-<script src="calc.js?v=202609202112"></script>
-<script src="report.js?v=202609202112"></script>
-<script src="api.js?v=202609202112"></script>
-<script src="app.js?v=202609202112"></script>
+<script src="codes.js?v=202612111300"></script>
+<script src="access.js?v=202612111300"></script>
+<script src="regions.js?v=202612111300"></script>
+<script src="presets.js?v=202612111300"></script>
+<script src="calc.js?v=202612111300"></script>
+<script src="report.js?v=202612111300"></script>
+<script src="api.js?v=202612111300"></script>
+<script src="app.js?v=202612111300"></script>
 </body>
 </html>
