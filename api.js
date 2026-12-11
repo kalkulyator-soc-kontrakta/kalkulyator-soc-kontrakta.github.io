@@ -7,7 +7,7 @@ window.НАСТРОЙКИ = {
   телеграм: 'pyankov_vv',
   цена: 1490,
   // Приёмник оплат Робокассы (проект «Продажа программ»): заказ, подтверждение, проверка кода покупки.
-  приёмник: 'https://prodazha-programm.valeraslim86.workers.dev',
+  приёмник: 'https://functions.yandexcloud.net/d4ep52ppaiktti851kk5?p=',
   товар: 'soccontract'
 };
 
