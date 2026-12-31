@@ -325,3 +325,9 @@ input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
 .sample figure img{border:1px solid var(--line);border-radius:var(--r-sm)}
 button.preview{display:block;width:100%;padding:0;cursor:pointer;max-height:300px;text-align:left;color:var(--tx);font:inherit}
 button.preview span{position:absolute;z-index:1;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ac);color:var(--ac-ink);font-weight:700;font-size:15px;border-radius:11px;padding:10px 18px;white-space:nowrap}
+
+.впиши{background:var(--warn-bg,#fff3cd);color:inherit;border-radius:4px;padding:0 3px}
+.впиши i{opacity:.8}
+#документ-текст .delo{text-align:center;font-weight:700;font-size:1.15em;margin:0 0 6px}
+#документ-текст table.sum{border:2px solid var(--ac)}
+#документ-текст .box{list-style:none;padding:0}#документ-текст .box li::before{content:"\2610";margin-right:8px}

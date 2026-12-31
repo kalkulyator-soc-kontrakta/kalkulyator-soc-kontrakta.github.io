@@ -33,6 +33,24 @@ body > *:not(#печать) { display: none !important; }
 #печать .qa li { margin-bottom: 6pt; }
 #печать .check li, #печать .steps-doc li { margin-bottom: 6pt; }
 #печать .sign { margin-top: 24pt; }
+#печать .delo { text-align: center; font-size: 14pt; font-weight: bold; margin: 0 0 6pt; }
+#печать .who { margin: 0 0 8pt; line-height: 1.8; }
+#печать table.sum { width: 100%; border: 1.5pt solid #000; }
+#печать table.sum td { border: 0; border-bottom: .5pt solid #999; padding: 4pt 8pt; }
+#печать .plan .впиши i { display: none; }
+#печать .speech .впиши i { font-size: 9pt; color: #444; }
+#печать table.half, #печать table.smeta { page-break-inside: avoid; }
+#печать h2 + p { page-break-after: avoid; }
+#печать .new { page-break-before: always; }
+#печать .hint-p { display: none; }
+#печать table.ceny td { height: 30pt; }
+#печать .box { list-style: none; padding: 0; }
+#печать .box li::before { content: "\2610"; margin-right: 6pt; }
+#печать .speech blockquote { font-size: 14pt; line-height: 1.5; }
+#печать .speech blockquote p, #печать .doc td { text-align: left; }
+#печать .speech h2 { page-break-after: avoid; }
+#печать .qa li { page-break-inside: avoid; }
+
 
 /* Тёмная тема браузера не должна попадать на бумагу. */
 @media print {
