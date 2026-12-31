@@ -48,7 +48,7 @@
   /* ---------- Ниши ---------- */
   function заполнитьНиши() {
     $('ниши').innerHTML = window.НИШИ.map((н) =>
-      '<button type="button" class="chip" data-id="' + н.id + '">' + н.эмодзи + ' ' + н.имя + '</button>').join('');
+      '<button type="button" class="chip" data-id="' + н.id + '"><i aria-hidden="true">' + н.эмодзи + '</i><span>' + н.имя + '</span></button>').join('');
     $('ниши').addEventListener('click', (e) => {
       const b = e.target.closest('.chip');
       if (!b) return;
@@ -93,10 +93,10 @@
     const row = document.createElement('div');
     row.className = 'est-row';
     row.innerHTML =
-      '<input type="text" class="e-name" placeholder="Например: аппарат для маникюра">' +
-      '<select class="e-cat">' + КАТЕГОРИИ.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select>' +
-      '<input type="number" class="e-sum" min="0" placeholder="0">' +
-      '<button type="button" class="del" title="удалить строку">×</button>';
+      '<input type="text" class="e-name" aria-label="Что покупаем" placeholder="Например: аппарат для маникюра">' +
+      '<select class="e-cat" aria-label="Статья">' + КАТЕГОРИИ.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') + '</select>' +
+      '<input type="number" class="e-sum" aria-label="Сумма, ₽" min="0" placeholder="0">' +
+      '<button type="button" class="del" title="удалить строку" aria-label="удалить строку">×</button>';
     row.querySelector('.e-name').value = (с && с.название) || '';
     row.querySelector('.e-cat').value = (с && с.категория) || 'основные';
     row.querySelector('.e-sum').value = (с && с.сумма) || '';
@@ -247,7 +247,7 @@
   }
 
   function показатьИтог(с, р) {
-    $('итог-сумма').textContent = руб(р.смета.итого);
+    $('итог-сумма').textContent = $('полоса-сумма').textContent = руб(р.смета.итого);
     const ф = р.финмодель;
     $('итог-строки').innerHTML =
       строка('Право на помощь · ' + с.год, { да: 'по доходу проходите', регион: 'решает регион', нет: 'доход выше порога', ждём: 'не проверено' }[р.вердикт.вид], р.вердикт.вид === 'да') +
@@ -350,7 +350,7 @@
     const пусто = [['местоДеятельности', 'место работы'], ['описание', 'что делаете'], ['клиенты', 'кто клиенты'], ['конкуренты', 'конкуренты'], ['опыт', 'ваш опыт']]
       .filter(([поле]) => !р.с[поле] || /\[[^\]]+\]/.test(р.с[поле])).map(([, имя]) => имя);
     $('превью-пусто').hidden = !пусто.length;
-    $('превью-пусто').textContent = 'Впишите своё в пустые места: ' + пусто.join(', ') + '. Это второй блок страницы. Можно до оплаты или после, документ обновится.';
+    $('превью-пусто').textContent = 'Впишите своё в пустые места: ' + пусто.join(', ') + '. Они во втором блоке, в разделе «Тексты для бизнес-плана». Можно до оплаты или после, документ обновится.';
     window.Связь.событие('предпросмотр', { документ: какой, регион: р.с.регион, сумма: р.смета.итого });
     $('окно-оплата').showModal();
   }
@@ -576,8 +576,15 @@
     box.hidden = false;
   }
 
+  /** На телефоне итог далеко внизу: полоса ведёт к нему и прячется, когда он на экране. */
+  function включитьПолосу() {
+    const полоса = $('полоса');
+    new IntersectionObserver((в) => { полоса.hidden = в[0].isIntersecting || в[0].boundingClientRect.top < 0; }).observe($('итог'));
+  }
+
   /* ---------- Запуск ---------- */
   function старт() {
+    включитьПолосу();
     const year = $('год-пм');
     // По старым правилам решают только заявления, поданные до 1 января 2027 года.
     $('поле-года').hidden = new Date().getFullYear() >= 2027;
