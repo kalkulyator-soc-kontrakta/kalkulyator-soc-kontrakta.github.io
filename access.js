@@ -28,6 +28,9 @@ window.Доступ = (function () {
   }
   function начатая() { const к = кодВСессии || читать(КОД); return ПОКУПКА.test(к) ? к : ''; }
 
+  /** Код вернулся из Робокассы в другом браузере: запоминаем, чтобы дождаться подтверждения. */
+  function вспомнить(код) { if (ПОКУПКА.test(код)) { кодВСессии = код; писать(КОД, код); } }
+
   const адрес = (путь) => window.НАСТРОЙКИ.приёмник + путь;
 
   /** Оплачен ли код покупки. true - доступ открыт и запомнен. */
@@ -45,7 +48,7 @@ window.Доступ = (function () {
     return fetch(адрес('/order'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ product: window.НАСТРОЙКИ.товар, code: кодПокупки(), email: почта, agree: true })
+      body: JSON.stringify({ product: window.НАСТРОЙКИ.товар, code: кодПокупки(), email: почта, agree: true, expectedPrice: window.НАСТРОЙКИ.цена })
     }).then((r) => r.json().then((о) => {
       if (!r.ok || !о.action) throw new Error(о.error || 'Не удалось создать заказ');
       return о;
@@ -70,5 +73,5 @@ window.Доступ = (function () {
     });
   }
 
-  return { есть, проверить, запомнить, заказать, спросить, начатая };
+  return { есть, проверить, запомнить, заказать, спросить, начатая, вспомнить };
 })();

@@ -95,9 +95,9 @@ button.primary{background:var(--ac);color:var(--ac-ink);border:none}
 .actions button:hover,.offer button:hover{filter:brightness(1.05)}
 
 /* Предложение услуги */
-.offer .price{display:flex;align-items:baseline;gap:8px;margin:10px 0}
-.offer .price b{font-size:26px}
-.offer .price span{color:var(--mut);font-size:13px}
+.price{display:flex;align-items:baseline;gap:8px;margin:10px 0}
+.price b{font-size:26px}
+.price span{color:var(--mut);font-size:13px}
 .offer button{width:100%}
 .fine{font-size:12px;color:var(--mut);margin:10px 0 0}
 .note-card p{font-size:13px;color:var(--mut)}
@@ -127,7 +127,7 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
 .offer .what{font-size:13.5px;color:var(--mut);padding-left:18px;margin:0 0 10px}
 .offer .what li{margin-bottom:6px}
 button.locked::after{content:' 🔒';font-size:12px}
-.preview{max-height:230px;overflow:hidden;position:relative;border:1px solid var(--line);border-radius:var(--r-sm);
+.preview{max-height:340px;overflow:hidden;position:relative;border:1px solid var(--line);border-radius:var(--r-sm);
   padding:14px;background:var(--surface-2);font-size:13.5px}
 .preview::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;
   background:linear-gradient(transparent,var(--surface-2))}
@@ -153,3 +153,31 @@ button.locked::after{content:' 🔒';font-size:12px}
 
 /* Страница без JavaScript: честно говорим, что калькулятор не посчитает. */
 .noscript{margin:18px;padding:14px;border:1px solid var(--bad);background:var(--bad-bg);border-radius:var(--r-sm)}
+
+/* Проверка права, документы на экране, телефон */
+[hidden]{display:none!important}
+.verdict.warn{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.more{margin-top:10px;font-size:14px}
+.more summary{cursor:pointer;color:var(--ac);padding:6px 0}
+.more p{margin:6px 0;color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+#окно-документ{max-width:820px;width:96%;max-height:94vh}
+.doc-actions{display:flex;flex-wrap:wrap;gap:8px}
+.doc-actions button{flex:1 1 150px;padding:11px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.doc-actions button.primary{background:var(--ac);color:var(--ac-ink)}
+.paper{margin-top:10px;padding:16px;background:#fff;color:#16202e;border:1px solid var(--line);border-radius:var(--r-sm);max-height:64vh;overflow:auto;font-size:15px}
+.paper h1{font-size:20px;margin:0 0 6px}
+.paper h2{font-size:16px;margin:18px 0 6px}
+.paper table{width:100%;border-collapse:collapse;font-size:13px}
+.paper td,.paper th{border:1px solid #cfd8e3;padding:5px 6px;text-align:left;vertical-align:top}
+.paper .r{text-align:right}
+.paper blockquote{margin:0;padding:4px 12px;border-left:3px solid var(--ac)}
+@media(max-width:620px){
+  .hero{padding:16px 0 6px}.badge,.steps{display:none}h1{font-size:25px;margin:0 0 6px}.lead{font-size:15px}
+  .card{padding:16px}.layout{padding-top:8px}.modal{padding:14px}
+  .hint,.verdict,.issues,.res-row,.faq-item p,.cases,.note-card p,.offer .what{font-size:15px}
+  .hint.tiny,.fine,.src,.npa,.check{font-size:13.5px}
+  label{font-size:14px}
+  .paper{padding:12px;max-height:58vh}
+  .paper table{font-size:11.5px}.paper td,.paper th{padding:4px 3px}
+}

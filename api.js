@@ -5,7 +5,7 @@ window.НАСТРОЙКИ = {
   // Адрес обработчика Cloudflare Worker. Пока пусто - работает запасной путь (Telegram).
   endpoint: '',
   телеграм: 'pyankov_vv',
-  цена: 1490,
+  цена: 490,   // то же число в прайс.py, сверяет tests/цена.test.js
   // Приёмник оплат Робокассы (проект «Продажа программ»): заказ, подтверждение, проверка кода покупки.
   приёмник: 'https://functions.yandexcloud.net/d4ep52ppaiktti851kk5?p=',
   товар: 'soccontract'
@@ -17,7 +17,7 @@ window.Связь = (function () {
 
   /** Обезличенное событие: регион, ниша, сумма, шаг. Без имён и контактов. */
   function событие(тип, данные) {
-    const цель = { 'регион': 'calc', 'предпросмотр': 'preview', 'оплата_начата': 'pay_start', 'оплачено': 'paid' }[тип];
+    const цель = { 'вердикт': 'calc', 'печать': 'download', 'предпросмотр': 'preview', 'оплата_начата': 'pay_start', 'оплачено': 'paid' }[тип];
     if (цель && window.metrikaGoal) window.metrikaGoal(цель);          // счётчик Метрики вставляет publish.py
     if (!Н.endpoint) return Promise.resolve({ отправлено: false, причина: 'обработчик не подключён' });
     const тело = Object.assign({ тип, время: new Date().toISOString() }, данные || {});
